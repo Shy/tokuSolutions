@@ -50,8 +50,13 @@ image-aware AI cleanup sends page images to OpenAI. These are paid API services.
 Start Temporal in one terminal:
 
 ```bash
-temporal server start-dev
+./scripts/start-temporal.sh
 ```
+
+The script keeps Temporal state in memory and creates no persistent database.
+Stopping the server loses workflow history and unfinished workflows. Keep the
+server running until translations finish. Do not add `--db-filename` with a
+nonempty path when starting a server manually.
 
 From the repository root in another terminal:
 

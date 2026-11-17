@@ -102,6 +102,12 @@ Agents plugin.
 
 ## Staging, audit and publication
 
+Start the local Temporal server with `./scripts/start-temporal.sh`. The script
+uses an empty database filename, so Temporal keeps workflow state in memory.
+Stopping the server loses workflow history and unfinished workflows. Keep the
+server running until translations finish. Do not use a persistent database path
+for this project's local server.
+
 Each run owns `benchmark-runs/publication/<run-hash>/`. Its `staging/` folder is
 absent from the catalog. `source.json` preserves the pre-cleanup source. The audit
 freezes public viewer assets and the manual, then records desktop 1280×900, phone
